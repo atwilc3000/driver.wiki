@@ -8,7 +8,7 @@ This wiki page provides information on Atmel 802.11/BT wireless drivers, **ATWIL
 
 ## Resources
 * [Release Notes](/atwilc3000/driver/releases)
-* [sama5d3-xplained](/atwilc3000/driver/wiki/sama5d3xplained)
+* [sama5d3-xplained](/atwilc3000/driver/wiki/sama5d3-xplained)
 * [sama5d3xek](/atwilc3000/driver/wiki/sama5d3ek)
 * [sam9n12ek](/atwilc3000/driver/wiki/sam9n12ek)
 * [sama5d4ek](/atwilc3000/driver/wiki/sama5d4ek)

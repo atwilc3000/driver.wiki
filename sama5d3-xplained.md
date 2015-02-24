@@ -1,9 +1,10 @@
 > [Wiki](Home) ▸ **SAMA5D3 Xplaind board**
 
-This page provides how to integrate the ATWILC1000/3000 into the SAMA5D3 Xplained board. Visit the following sites for more information.
+This page provides how to integrate the ATWILC3000/1000 into the SAMA5D3 Xplained board. Visit the following sites for more information.
 
-* [Linux4sam](​https://github.com/linux4sam)
-* [SAMA5D3 Xplained board](http://www.atmel.com/tools/atsama5d3-xpld.aspx)
+* ​https://github.com/linux4sam
+* http://www.atmel.com/tools/atsama5d3-xpld.aspx
+* http://www.at91.com/linux4sam/bin/view/Linux4SAM/
 
 ## Download Buildroot-at91
 * Download the buildroot-at91.
@@ -55,7 +56,7 @@ obj-$(CONFIG_ATMEL_SMARTCONNECT) += atmel/
 ```
 
 * Create the **atmel** directory if not existing in the `/driver/net/wireless/`.
-* Download the latest wireless drivers from the [driver](https://github.com/atwilc3000/driver). (Refer to the [Release Note](https://github.com/atwilc3000/driver/releases) 
+* Download the latest wireless drivers from the [ATWILC3000 driver](https://github.com/atwilc3000/driver). (Refer to the [Release Note](https://github.com/atwilc3000/driver/releases) )
 
 ### Build 
 * Remove the followings before making new kernel image.

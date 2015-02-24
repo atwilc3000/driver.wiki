@@ -22,11 +22,11 @@ Download the official release here:
 
 <https://github.com/atwilc3000/firmware/releases>
 
-The latest download for **ATWILC3000** is also available, but it may be unstable or contain bugs.
+The release candidates' downloads for ATWILC3000 are also available.
 
-For the kernel driver, `git clone https://github.com/atwilc3000/driver.git`
+For the kernel driver: `git clone https://github.com/atwilc3000/driver.git`
 
-For the firmware, `git clone https://github.com/atwilc3000/firmware.git`
+For the firmware: `git clone https://github.com/atwilc3000/firmware.git`
 
 ## Build
 * Go to the wireless directory.

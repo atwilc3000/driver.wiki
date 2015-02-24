@@ -616,4 +616,4 @@ Now, issue the WiFi direct commands for simple demo:
 > p2p_connect da:57:ef:c7:20:4e pbc go_intent=15
 ```
 
-Go to the [AT91SAM training guide](/atwilc3000/driver/wiki#Resources) to demonstrate WiFi in practice. 
+Go to the [AT91SAM training guide](/atwilc3000/driver/wiki#resources) to demonstrate WiFi in practice. 

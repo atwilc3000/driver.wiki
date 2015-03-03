@@ -34,7 +34,7 @@ The Linux kernel is downloaded while building the buildroot. For example, the Li
 * FYI, The latest wireless driver is here in [ATWILC3000 driver](https://github.com/atwilc3000/driver). (Refer to the [Release Note](https://github.com/atwilc3000/driver/releases) )
 
 ### Firmware
-* Copy wilc3000 firmware files to BuildRoot target file system. If there is no directory named firmware so just make it.
+* Copy wilc3000 firmware files to BuildRoot target file system, output/target/lib/firmware/. If there is no directory named firmware so just make it.
 * The location of firmware is here in [the patch](https://github.com/atwilc3000/patch/tree/master/sam9n12-ek/sam9n12-ek)
 * FYI, The latest firmware files are here in [ATWILC3000 firmware](https://github.com/atwilc3000/firmware). (Refer to the [Release Note](https://github.com/atwilc3000/driver/releases) )
 

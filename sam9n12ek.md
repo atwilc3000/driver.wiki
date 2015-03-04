@@ -22,7 +22,7 @@ git checkout origin/buildroot-2013.11-at91 -b buildroot-2013.11-at91
 * Configure the buildroot
    * Copy at91sam9_defconfig to configs/
    * at91sam9_defconfig is here in the [sam9n12 patch](https://github.com/atwilc3000/patch/tree/master/sam9n12-ek/sam9n12-ek)
-   * `make sama5d3_xplained_defconfig`
+   * `make at91sam9_defconfig`
 * Then, build by issuing the following: `make`
 
 ## Linux kernel

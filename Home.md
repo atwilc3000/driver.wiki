@@ -26,11 +26,9 @@ For the kernel driver: `git clone https://github.com/atwilc3000/driver.git`
 For the firmware: `git clone https://github.com/atwilc3000/firmware.git`
 
 ## Build
-* Go to the wireless directory.
-`cd /kernel/drivers/wireless`
+* Go to the wireless directory: `cd /kernel/drivers/wireless`
 
-* Create the _atmel_ directory if not available. 
-`mkdir atmel`
+* Create the _atmel_ directory: `mkdir atmel`
 
 * Place the wireless driver into the _atmel_ directory.
 

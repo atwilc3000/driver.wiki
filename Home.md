@@ -8,7 +8,7 @@ This wiki page provides information on Atmel 802.11/BT Combo SoC **ATWILC3000** 
 
 ## Resources
 * [Release Notes](/atwilc3000/driver/releases)
-* [Quick Start Guide](/atwilc3000/driver/quick-start-guide)
+* [Quick Start Guide](/atwilc3000/driver/wiki/quick-start-guide)
 * [sama5d3-xplained](/atwilc3000/driver/wiki/sama5d3-xplained)
 * [sama5d3xek](/atwilc3000/driver/wiki/sama5d3ek)
 * [sam9n12ek](/atwilc3000/driver/wiki/sam9n12ek)
@@ -56,4 +56,4 @@ obj-$(CONFIG_ATMEL_SMARTCONNECT) += atmel/
 
 * Build the kernel.
 
-For more practical information, refer to the specific platform [quick start guide](/atwilc3000/driver/quick-start-guide).
+For more practical information, refer to the specific platform [quick start guide](/atwilc3000/driver/wiki/quick-start-guide).

@@ -1,4 +1,4 @@
-> [Wiki](Home) ▸ **SAM9N12-EK board**
+> [Wiki](Home) ▸ [Quick Start Guide](/atwilc3000/driver/wiki/quick-start-guide) ▸ **Linux SAM9N12-EK Board**
 
 ## Introduction
 This page provides how to integrate the ATWILC3000 into the SAM9N12-EK board. Visit the following sites for more information.

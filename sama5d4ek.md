@@ -1,1 +1,1 @@
-> [Wiki](Home) ▸ [Quick Start Guide](/atwilc3000/driver/wiki/quick-start-guide) ▸ **Android SAMA5D4ek Board**
+> [Wiki](Home) ▸ [Quick Start Guide](/atwilc3000/driver/wiki/quick-start-guide) ▸ **Android SAMA5D4-EK Board**

@@ -19,7 +19,7 @@ Download the official release here:
 
 <https://github.com/atwilc3000/firmware/releases>
 
-The release candidates' downloads for ATWILC3000 are also available.
+The release candidates are also available in the following link.
 
 For the kernel driver: `git clone https://github.com/atwilc3000/driver.git`
 

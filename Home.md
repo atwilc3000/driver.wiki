@@ -8,7 +8,7 @@ This wiki page provides information on Atmel 802.11/BT Combo SoC **ATWILC3000** 
 
 ## Resources
 * [Release Notes](/atwilc3000/driver/releases)
-* [Quick Start Guide](/atwilc3000/driver/wiki/quick-start-guide)
+* [Quick Start Guide](/atwilc3000/driver/wiki/Quick-start-guide)
 
 ## Download
 

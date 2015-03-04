@@ -6,4 +6,3 @@ This wiki provides more practical information on the ATWILC3000. The ATWILC3000 
 * [sama5d36ek](/atwilc3000/driver/wiki/sama5d3ek)
 * [sam9n12ek](/atwilc3000/driver/wiki/sam9n12ek)
 * [sama5d4ek](/atwilc3000/driver/wiki/sama5d4ek)
-* [Assignments](/atwilc3000/driver/wiki/assignments)

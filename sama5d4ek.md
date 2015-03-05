@@ -53,7 +53,7 @@ $ make ARCH=arm CROSS_COMPILE=(path_to_cross-compiler/cross-compiler-prefix-) dt
 ### Prebuilt image
 * Download the **Android-4.4.2_r2-sama5d4-nandboot-rc2.tgz** from [here](http://www.at91.com/android4sam/bin/view/Android4SAM/Sama5d4ek). 
 * Click PB4 (RESET) on the SAMA5D4EK board while pushing PB3. Then, the board goes to boot mode. 
-* Run the batch file, **sama5d4_nandflash.bat** for Windows. For Linux, run the script file like **sama5d4_nandflash.sh**.
+* Run the batch file, **sama5d4_nandflash.bat** for Windows. For Linux, run the script file, **sama5d4_nandflash.sh**.
 * Reset the board.
 
 ### Engineering image
@@ -65,3 +65,7 @@ The following outputs are generated when Android and Kernel are successfully bui
 * linux-at91/arch/arm/boot/dts/sama5d4ek.dtb
 
 All of them can be downloaded with **sama5d4_nandflash.bat** or **sama5d4_nandflash.sh** files as done with prebuit images.
+
+## Bring up ATWILC3000
+This section describes how to integrate the ATWILC3000 into the SAMA5D4EK Android platform. The patch file for the SAMA5D4EK is available in <http://github.com/atwilc3000/patch>.
+

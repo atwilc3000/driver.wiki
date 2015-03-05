@@ -67,5 +67,8 @@ The following outputs are generated when Android and Kernel are successfully bui
 All of them can be downloaded with **sama5d4_nandflash.bat** or **sama5d4_nandflash.sh** files as done with prebuit images.
 
 ## Bring up ATWILC3000
-This section describes how to integrate the ATWILC3000 into the SAMA5D4EK Android platform. The patch file for the SAMA5D4EK is available in <http://github.com/atwilc3000/patch>.
+This section describes how to integrate the ATWILC3000 into the SAMA5D4EK Android platform. The patch file for the SAMA5D4EK is available in the following link:
+<http://github.com/atwilc3000/patch>
+
+
 

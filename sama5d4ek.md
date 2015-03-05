@@ -104,7 +104,9 @@ This section introduces how to make new working images when generating new wilc3
 
 `$ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi-`
 
-* This output should be placed in the **android4sam_v4.4_rc2/device/atmel/common/config**. Then, rebuild Android source. 
+* This output should be placed in the following directory. Then, rebuild Android source. 
+
+**android4sam_v4.4_rc2/device/atmel/common/config**. 
 * copy the **android4sam_v4.4_rc2/out/target/product/sama5d4/root** in the Android source directory to the Kernel root directory.
 
 `$ cp –r android4sam_v4.4_rc2/out/target/product/sama5d4/root ../linux-at91`
@@ -136,6 +138,5 @@ For the WLAN, the **MCI1 MicroSD socket** J14 on the SAMA5D4EK should be connect
 * SD_CLK: SDIO_J1 Pin 6
 * SD_CMD: SDIO_J1 Pin 3
 * GND: SDIO_J1 Pin 4, 7, 10, 11, 12
-
 
 

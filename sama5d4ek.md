@@ -104,7 +104,7 @@ This section introduces how to make new working images when generating new wilc3
 
 `$ make ARCH=arm CROSS_COMPILE=arm-linux-gnueabi-`
 
-* This output should be placed in the **sama5d4-ek\android4sam_v4.4_rc2\device\atmel\common\config**. Then, rebuild Android source. 
+* This output should be placed in the **android4sam_v4.4_rc2/device/atmel/common/config**. Then, rebuild Android source. 
 * copy the **android4sam_v4.4_rc2/out/target/product/sama5d4/root** in the Android source directory to the Kernel root directory.
 
 `$ cp –r android4sam_v4.4_rc2/out/target/product/sama5d4/root ../linux-at91`

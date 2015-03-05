@@ -7,7 +7,7 @@ This page describes how to integrate the ATWILC3000 into the Android SAMA5D4-EK 
 * http://www.atmel.com/tools/sama5d4-ek.aspx
 * http://www.atmel.com/devices/atwilc3000.aspx
 
-## Download SAMA5D4-EK Android source code
+## Download SAMA5D4-EK Android source 
 The Android source is maintained at the [Android4Sam](http://www.at91.com/android4sam/bin/view/Android4SAM/WebHome). See the following instructions to get the Android SDK. This instruction is based on NAND flash boot mode. 
 
 ```

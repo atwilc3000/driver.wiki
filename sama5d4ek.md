@@ -57,5 +57,11 @@ $ make ARCH=arm CROSS_COMPILE=(path_to_cross-compiler/cross-compiler-prefix-) dt
 * Reset the board.
 
 ### Engineering image
+The following outputs are generated when Android and Kernel are successfully built. 
 
+* android4sam_v4.4_rc2/system_ubifs-SAMA5D4-ANDROID-4.4.2_r2.img
+* android4sam_v4.4_rc2/userdata_ubifs-SAMA5D4-ANDROID-4.4.2_r2.img
+* linux-at91/arch/arm/boot/zImage
+* linux-at91/arch/arm/boot/dts/sama5d4ek.dtb
 
+All of them can be downloaded with **sama5d4_nandflash.bat** or **sama5d4_nandflash.sh** files as done with prebuit images.

@@ -35,7 +35,7 @@ $ git checkout -b linux-at91 Android4sam_v4.4_rc2
 ```
 
 ## Build the kernel source
-* Build the Android source, then copy the **android4sam_v4.4_rc2/out/target/product/sama5d4/root** directory in the Android source directory to the Kernel root directory.
+* Copy the **android4sam_v4.4_rc2/out/target/product/sama5d4/root** directory in the Android source directory to the Kernel root directory.
 
 `$ cp –r android4sam_v4.4_rc2/out/target/product/sama5d4/root ../linux-at91`
 

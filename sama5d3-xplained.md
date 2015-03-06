@@ -81,6 +81,9 @@ output/build/linux-${SHA}/arch/arm/boot/dts/at91-sama5d3_xplained.dtb
 /output/images/rootfs.ubi 
 ```
 
+## Hardware consideration
+
+
 ## Flash
 The SAM-BA tool is required to download images into the SAM boards. Download and install [SAM-BA](http://www.atmel.com/tools/ATMELSAM-BAIN-SYSTEMPROGRAMMER.aspx) in Window or Linux machine.
 

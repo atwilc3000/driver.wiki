@@ -18,7 +18,7 @@ cd buildroot-at91
 git checkout origin/buildroot-2013.11-at91 -b buildroot-2013.11-at91
 ```
 
-## Build
+## Build the buildroot-at91
 * Configure the buildroot: `make sama5d3_xplained_defconfig`
 * ATWILC3000 requires more packages in the buildroot. Issue the following: 
 

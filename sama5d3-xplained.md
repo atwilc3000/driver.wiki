@@ -7,7 +7,8 @@ This page provides how to integrate the ATWILC3000/1000 into the SAMA5D3 Xplaine
 * http://www.atmel.com/tools/atsama5d3-xpld.aspx
 * http://www.at91.com/linux4sam/bin/view/Linux4SAM/
 
-## Download Buildroot-at91
+## Buildroot-at91
+### Download 
 * Download the buildroot-at91.
 
 `git clone https://github.com/linux4sam/buildroot-at91.git`
@@ -18,7 +19,7 @@ cd buildroot-at91
 git checkout origin/buildroot-2013.11-at91 -b buildroot-2013.11-at91
 ```
 
-## Build the buildroot-at91
+### Build
 * Configure the buildroot: `make sama5d3_xplained_defconfig`
 * ATWILC3000 requires more packages in the buildroot. Issue the following: 
 

@@ -130,7 +130,7 @@ The local RXD should be connected to the remote TXD and the local RTS should be 
 The TXD2 on the SAMA5D4EK should be connected to the RXD on the ATWILC3000 EVB, J216 pin18. In contrast, the RXD2 on the SAMA5D4EK should be connected to the TXD on the ATWILC3000 EVB, J216 pin19. The RTS2 on the SAMA5D4EK should be connected to the CTS on the ATWILC3000 EVB, J216 pin16 and the CTS2 should be connected to the RTS on the ATWILC3000 EVB, J216 pin24. Make sure open J227, J805 and J901 on ATWILC3000 EVB before running the Bluetooth.
 
 ### WLAN
-For the WLAN, the **MCI1 MicroSD socket** J14 on the SAMA5D4EK should be connected to the **SDIO_J1** on the ATWILC3000 EVB. The SD_DAT0 to SD_DATA3 should be connected to support SDIO 4-bit mode. In addition, SD_CMD, SD_CLK and GND should be connected to the SAMA5D4EK board.
+For the WLAN, the **MCI1 MicroSD socket** J14 on the SAMA5D4EK should be connected to the **SDIO_J1** on the ATWILC3000 EVB. The I/O expansion, J19 on SAMA5D4EK has the DAT0 to DAT3 on pin 53 to 56 respectively, SD_CMD on pin 52, SD_CLK on pin 50, GND on pin 51 and VCC3V3 on pin 21. For the card detection, MC1_CD on pin 38 should be connected to GND on pin 31.The SD_DAT0 to SD_DATA3 should be connected to support SDIO 4-bit mode. In addition, SD_CMD, SD_CLK and GND should be connected to the SAMA5D4EK board.
 * SD_DAT0: SDIO_J1 Pin 8
 * SD_DAT1: SDIO_J1 Pin 9
 * SD_DAT2: SDIO_J1 Pin 1

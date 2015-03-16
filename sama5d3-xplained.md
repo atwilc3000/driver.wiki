@@ -83,8 +83,26 @@ output/build/linux-${SHA}/arch/arm/boot/dts/at91-sama5d3_xplained.dtb
 
 ## Hardware consideration
 ### WLAN
+For the WLAN, the MCI0 SD/MMC card slot J10 at the bottom on the SAMA5D3 Xplained should be connected to the SDIO_J1 on the ATWILC3000 EVB: pin 8 for SD_DAT0, pin 9 for SD_DAT1, pin 1 for SD_DAT2, pin 2 for SD_DAT3, pin 3 for SD_CMD and pin 6 is for SD_CLK. The SD_DAT0 to SD_DATA3 should be connected to support SDIO 4-bit mode. In addition, SD_CMD, SD_CLK and GND should be connected to the SAMA5D3 Xplained board.
 
 ### Bluetooth
+The HCI UART transport layer uses the following configurations:
+* data length: 8 bits
+* parity: no parity
+* stop bit: 1stop bit
+* flow control: RTS/CTS
+* baud rate: vendor specific
+* flow-off response time: vendor specific
+
+The local RXD should be connected to the remote TXD and the local RTS should be connected to the remote CTS and vice versa.
+
+For Bluetooth, the USART2 of SAMA5D3 Xplained is connected to the ATWILC3000 EVB. The expansion, J19 on the SAMA5D3 Xplained board has the TXD2 on pin E26, RXD2 on pin E25, RTS2 on pin PE24 and CTS2 on pin PE23.
+
+* The TXD2 on the SAMA5D3 Xplained should be connected to the RXD on the ATWILC3000 EVB, J216 pin18. 
+* In contrast, the RXD2 on the SAMA5D3 Xplained should be connected to the TXD on the ATWILC3000 EVB, J216 pin19. * The RTS2 on the SAMA5D3 Xplained should be connected to the CTS on the ATWILC3000 EVB, J216 pin16 
+* The CTS2 should be connected to the RTS on the ATWILC3000 EVB, J216 pin24. 
+
+Make sure open J227, J805 and J901 on ATWILC3000 EVB before running the Bluetooth. 
 
 ## Flash
 The SAM-BA tool is required to download images into the SAM boards. Download and install [SAM-BA](http://www.atmel.com/tools/ATMELSAM-BAIN-SYSTEMPROGRAMMER.aspx) in Window or Linux machine.
@@ -111,5 +129,4 @@ Then, refer to the followings for simple demo:
 * [WiFi AP mode](/atwilc3000/driver/wiki/WiFi#ap-mode)
 * [WiFi P2P mode](/atwilc3000/driver/wiki/WiFi#p2p-mode)
 * [Bluetooth](/atwilc3000/driver/wiki/Bluetooth)
-
 

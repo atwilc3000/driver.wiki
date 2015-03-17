@@ -2,13 +2,13 @@
 
 
 ## Introduction
-This page describes how to integrate the ATWILC3000 into the Android SAMA5D4-EK board. Visit the following sites for more information.
+This page describes how to integrate the ATWILC3000 into the Android SAMA5D4-Xplained-Ultra board. Visit the following sites for more information.
 
 * http://www.at91.com/android4sam/bin/view/Android4SAM/WebHome
-* http://www.atmel.com/tools/sama5d4-ek.aspx
+* http://www.atmel.com/tools/atsama5d4-xpld-ultra.aspx
 * http://www.atmel.com/devices/atwilc3000.aspx
 
-## Download SAMA5D4-EK Android source code
+## Download SAMA5D4-Xplained-Ultra Android source code
 The Android source is maintained at the [Android4Sam](http://www.at91.com/android4sam/bin/view/Android4SAM/WebHome). See the following instructions to get the Android SDK. This instruction is based on NAND flash boot mode. 
 
 ```
@@ -28,7 +28,7 @@ $ mkubi_image -b sama5d4
 
 This build process generates **system_ubifs-SAMA5D4-ANDROID-4.4.2_r2.img** and **userdata_ubifs-SAMA5D4-ANDROID-4.4.2_r2.img** in the Android root directory if successful.
 
-## Download SAMA5D4-EK kernel source code
+## Download SAMA5D4-Xplained-Ultra kernel source code
 ```
 $ git clone git://github.com/Android4SAM/linux-at91.git
 $ cd linux-at91
@@ -52,9 +52,11 @@ $ make ARCH=arm CROSS_COMPILE=(path_to_cross-compiler/cross-compiler-prefix-) dt
 
 ## Flash images
 ### Prebuilt image
-* Download the **Android-4.4.2_r2-sama5d4-nandboot-rc2.tgz** from [here](http://www.at91.com/android4sam/bin/view/Android4SAM/Sama5d4ek). 
-* Click PB4 (RESET) on the SAMA5D4EK board while pushing PB3. Then, the board goes to boot mode. 
-* Run the batch file, **sama5d4_nandflash.bat** for Windows. For Linux, run the script file, **sama5d4_nandflash.sh**.
+* Download the **Android-4.4.2_r2-sama5d4-nandboot.tgz** from [here](http://www.at91.com/android4sam/bin/view/Android4SAM/Sama5d4ek).
+* Short the JP7 (BOOT_DIS) to prevents booting from Nand or serial Flash by disabling Flash Chip Selects.
+* Connect a USB micro-A cable to the board (J11 5V-USB-A) and powered the board.
+* Open the JP7 (BOOT_DIS) to enable booting from Nand or serial Flash by enabling Flash Chip Selects
+* Run the batch file, **sama5d4_xplained_nandflash.bat ** for Windows. For Linux, run the script file, **sama5d4_xplained_nandflash.sh**.
 * Reset the board.
 
 ### Engineering image
@@ -63,12 +65,12 @@ The following outputs are generated when Android and Kernel are successfully bui
 * android4sam_v4.4_rc2/system_ubifs-SAMA5D4-ANDROID-4.4.2_r2.img
 * android4sam_v4.4_rc2/userdata_ubifs-SAMA5D4-ANDROID-4.4.2_r2.img
 * linux-at91/arch/arm/boot/zImage
-* linux-at91/arch/arm/boot/dts/sama5d4ek.dtb
+* linux-at91/arch/arm/boot/dts/at91-sama5d4_xplained_pda4.dtb
 
-All of them can be downloaded with **sama5d4_nandflash.bat** or **sama5d4_nandflash.sh** files as done with prebuit images.
+All of them can be downloaded with **sama5d4_xplained_nandflash.bat** or **sama5d4_xplained_nandflash.sh** files as done with prebuit images.
 
 ## Bring up ATWILC3000
-This section describes how to integrate the ATWILC3000 into the SAMA5D4EK Android platform. The patch file for the SAMA5D4EK is available in the following link:
+This section describes how to integrate the ATWILC3000 into the SAMA5D4 Xplained Ultra Android platform. The patch file for the SAMA5D4 Xplained Ultra is available in the following link:
 <http://github.com/atwilc3000/patch>
 
 ## Android 
@@ -126,18 +128,10 @@ The HCI UART transport layer uses the following configurations:
 * baud rate: vendor specific
 * flow-off response time: vendor specific
 
-The local RXD should be connected to the remote TXD and the local RTS should be connected to the remote CTS and vice versa. For Bluetooth, the USART2 of SAMA5D4EK is connected to the ATWILC3000 EVB. However, USART2 conflicts with the ISI on the SAMA5D4EK board. So, it’s required to disable the ISI and enable the USART2 in the device tree file for the ATWILC3000 demo (Refer to [dts](https://github.com/atwilc3000/patch/tree/master/sama5d4/sama5d4-ek/linux-at91/arch/arm/boot/dts)). There is I/O expansion, J15 on the SAMA5D4-EK board. The expansion, J15 has the TXD2 on pin 6, RXD2 on pin 14, RTS2 on pin 5 and CTS2 on pin 12.
+The local RXD should be connected to the remote TXD and the local RTS should be connected to the remote CTS and vice versa. For Bluetooth, the USART4 of SAMA5D4 Xplained Ultra is connected to the ATWILC3000 EVB. There is I/O expansion, J15 and J19 on the SAMA5D4 Xplained Ultra board. The expansion, J19 has the TXD4 on pin 1, RXD4 on pin 2, J15 has the RTS4 on pin 21 and CTS4 on pin 20.
 
-The TXD2 on the SAMA5D4EK should be connected to the RXD on the ATWILC3000 EVB, J216 pin18. In contrast, the RXD2 on the SAMA5D4EK should be connected to the TXD on the ATWILC3000 EVB, J216 pin19. The RTS2 on the SAMA5D4EK should be connected to the CTS on the ATWILC3000 EVB, J216 pin16 and the CTS2 should be connected to the RTS on the ATWILC3000 EVB, J216 pin24. Make sure open J227, J805 and J901 on ATWILC3000 EVB before running the Bluetooth.
+The TXD4 on the SAMA5D4 Xplained Ultra should be connected to the RXD on the ATWILC3000 EVB, J216 pin18. In contrast, the RXD4 on the SAMA5D4 Xplained Ultra should be connected to the TXD on the ATWILC3000 EVB, J216 pin19. The RTS4 on the SAMA5D4 Xplained Ultra should be connected to the CTS on the ATWILC3000 EVB, J216 pin16 and the CTS4 should be connected to the RTS on the ATWILC3000 EVB, J216 pin24. Make sure open J227, J805 and J901 on ATWILC3000 EVB before running the Bluetooth.
 
 ### WLAN
-For the WLAN, the **MCI1 MicroSD socket** J14 on the SAMA5D4EK should be connected to the **SDIO_J1** on the ATWILC3000 EVB. The SD_DAT0 to SD_DATA3 should be connected to support SDIO 4-bit mode. In addition, SD_CMD, SD_CLK and GND should be connected to the SAMA5D4EK board.
-* SD_DAT0: SDIO_J1 Pin 8
-* SD_DAT1: SDIO_J1 Pin 9
-* SD_DAT2: SDIO_J1 Pin 1
-* SD_DAT3: SDIO_J1 Pin 2
-* SD_CLK: SDIO_J1 Pin 6
-* SD_CMD: SDIO_J1 Pin 3
-* GND: SDIO_J1 Pin 4, 7, 10, 11, 12
-
+For the WLAN, the MCI1 SD/MMC card slot J24 at the bottom on the SAMA5D4 Xplained Ultra should be connected to the SDIO_J1 on the ATWILC3000 EVB. The figure 3 is the SDIO_J1 pin on the ATWILC3000.
 

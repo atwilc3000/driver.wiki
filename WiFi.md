@@ -257,12 +257,6 @@ mode: IEEE 802.11 operation mode
 0 = infrastructure (Managed) mode, i.e., associate with an AP (default)
 1 = IBSS (ad-hoc, peer-to-peer)
 2 = AP (access point)
-auth_alg: list of allowed IEEE 802.11 authentication algorithms
-OPEN = Open System authentication (required for WPA/WPA2)
-SHARED = Shared Key authentication (requires static WEP keys)
-LEAP = LEAP/Network EAP (only used with LEAP)
-If not set, automatic selection is used (Open System with LEAP enabled 
-if LEAP is allowed as one of the EAP methods)
 ```
 
 ```
@@ -341,7 +335,7 @@ address=00:80:c2:5e:a2:ff
 ```
 
 #### Connect to secured network with WEP
-WEP (Wired Equivalent Privacy) us a security algorithm for IEEE 802.11 wireless networks. The standard 64-bit WEP key is entered as a string of 10 hexadecimal characters (0-9 and A-F), and also as 5 ASCII characters (0-9, a-z, A-Z). The 128-bit WEP protocol was introduced to tighten up security and the key is entered as a string of 26 digit key of hexadecimal characters , 13 ASCII characters. There are two methods of authentication for WEP: open system and shared key authentication. 
+WEP (Wired Equivalent Privacy) is a security algorithm for IEEE 802.11 wireless networks. The standard 64-bit WEP key is entered as a string of 10 hexadecimal characters (0-9 and A-F), and also as 5 ASCII characters (0-9, a-z, A-Z). The 128-bit WEP protocol was introduced to tighten up security and the key is entered as a string of 26 digit key of hexadecimal characters , 13 ASCII characters. There are two methods of authentication for WEP: open system and shared key authentication. 
 
 * Open system authentication: the client doesn't need to provide its credentials to the access point during authentication. Any client can authenticate with the access point and then attempt to associate. The clients should have the correct keys defined in the access point to encrypt the data frames. 
 

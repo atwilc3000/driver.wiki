@@ -100,7 +100,7 @@ revision           	Display revision information
 ```
 
 ## hcitool
-This tools can be used to configure Bluetooth connections.
+hcitool  is  used to configure Bluetooth connections and send some special command to Bluetooth devices. If no command is given, or if the option -h is used, hcitool prints some usage information and exits.
 
 * usage
 ```
@@ -190,4 +190,3 @@ hcidump [option...] [filter]
 -h, --help                      Give this help list
 --usage                     Give a short usage message
 ```
-

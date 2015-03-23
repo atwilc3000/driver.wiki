@@ -1,4 +1,5 @@
 > [Wiki](Home) ▸ **Bluetooth**
+
 This tutorials provide Bluetooth information for Atmel bluetooth devices. 
 
 ## Bluetooth Tools
@@ -47,3 +48,146 @@ Supported vendor devices are automatically initialised to their respective best 
  flow        If the keyword flow is appended to the list of options then hardware flow control is forced on the serial link ( CRTSCTS ). All above mentioned device types have flow set by default. To force no flow control use noflow instead.
  bdaddr       The bdaddr specifies the Bluetooth Address to use. Some devices (like the STLC2500) do not store the Bluetooth address in hardware memory. Instead it must be uploaded during the initialization process. If this argument is specified, then the address will be used to initialize the device. Otherwise, a default address will be used.
 ```
+
+## hciconfig
+It is used to configure the Bluetooth devices.
+
+* usage
+```
+hciconfig
+hciconfig [-a] hciX [command]
+```
+
+* commands
+```
+up                 	Open and initialize HCI device
+down               	Close HCI device
+reset              	Reset HCI device
+rstat              	Reset statistic counters
+auth               	Enable Authentication
+noauth             	Disable Authentication
+encrypt            	Enable Encryption
+noencrypt          	Disable Encryption
+piscan             	Enable Page and Inquiry scan
+noscan             	Disable scan
+iscan              	Enable Inquiry scan
+pscan              	Enable Page scan
+ptype      [type]  	Get/Set default packet type
+lm         [mode]  	Get/Set default link mode
+lp         [policy]	Get/Set default link policy
+name       [name]  	Get/Set local name
+class      [class] 	Get/Set class of device
+voice      [voice] 	Get/Set voice setting
+iac        [iac]   	Get/Set inquiry access code
+inqtpl     [level] 	Get/Set inquiry transmit power level
+inqmode    [mode]  	Get/Set inquiry mode
+inqdata    [data]  	Get/Set inquiry data
+inqtype    [type]  	Get/Set inquiry scan type
+inqparms   [win:int]	Get/Set inquiry scan window and interval
+pageparms  [win:int]	Get/Set page scan window and interval
+pageto     [to]    	Get/Set page timeout
+afhmode    [mode]  	Get/Set AFH mode
+sspmode    [mode]  	Get/Set Simple Pairing Mode
+aclmtu     <mtu:pkt>	Set ACL MTU and number of packets
+scomtu     <mtu:pkt>	Set SCO MTU and number of packets
+putkey     <bdaddr>	Store link key on the device
+delkey     <bdaddr>	Delete link key from the device
+oobdata            	Display local OOB data
+commands           	Display supported commands
+features           	Display device features
+version            	Display version information
+revision           	Display revision information
+```
+
+## hcitool
+This tools can be used to configure Bluetooth connections.
+
+* usage
+```
+hcitool [options] <command> [command parameters]
+```
+
+* options
+```
+-i dev: HCI device
+```
+
+* commands
+```
+dev 	Display local devices
+inq 	Inquire remote devices
+scan	Scan for remote devices
+name	Get name from remote device
+info	Get information from remote device
+spinq	Start periodic inquiry
+epinq	Exit periodic inquiry
+cmd 	Submit arbitrary HCI commands
+con 	Display active connections
+cc  	Create connection to remote device
+dc  	Disconnect from remote device
+sr  	Switch master/slave role
+cpt 	Change connection packet type
+rssi	Display connection RSSI
+lq  	Display link quality
+tpl 	Display transmit power level
+afh 	Display AFH channel map
+lp  	Set/display link policy settings
+lst 	Set/display link supervision timeout
+auth	Request authentication
+enc 	Set connection encryption
+key 	Change connection link key
+clkoff	Read clock offset
+clock	Read local or remote clock
+```
+
+## l2ping 
+l2ping sends a L2CAP echo request to the Bluetooth MAC address bd_addr given in doted hex notation.
+
+* usage
+```
+l2ping [-i device] [-s size] [-c count] [-t timeout] [-d delay] [-f] [-r] [-v] <bdaddr>
+-f  Flood ping (delay = 0)
+-r  Reverse ping
+-v  Verify request and response payload
+```
+
+## hcidump
+It's used to analysis Bluetooth HCI packets.
+
+* usage
+```
+hcidump [option...] [filter]
+```
+
+* options
+```
+-i, --device=hci_dev            HCI device
+-l, --snap-len=len              Snap len (in bytes)
+-p, --psm=psm                   Default PSM
+-m, --manufacturer=compid       Default manufacturer-ㅗㄷ
+-w, --save-dump=file            Save dump to a file
+-r, --read-dump=file            Read dump from a file
+-s, --send-dump=host            Send dump to a host
+-n, --recv-dump=host            Receive dump on a host
+-d, --wait-dump=host            Wait on a host and send
+-t, --ts                        Display time stamps
+-a, --ascii                     Dump data in ascii
+-x, --hex                       Dump data in hex
+-X, --ext                       Dump data in hex and ascii
+-R, --raw                       Dump raw data
+-C, --cmtp=psm                  PSM for CMTP
+-H, --hcrp=psm                  PSM for HCRP
+-O, --obex=channel              Channel for OBEX
+-P, --ppp=channel               Channel for PPP
+-D, --pppdump=file              Extract PPP traffic
+-A, --audio=file                Extract SCO audio data
+-B, --btsnoop                   Use BTSnoop file format
+-V, --verbose                   Verbose decoding
+-Y, --novendor                  No vendor commands or events
+-N, --noappend                  No appending to existing files
+-4, --ipv4                      Use IPv4 as transport
+-6  --ipv6                      Use IPv6 as transport
+-h, --help                      Give this help list
+--usage                     Give a short usage message
+```
+

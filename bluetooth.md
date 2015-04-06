@@ -243,3 +243,136 @@ hcidump [option...] [filter]
 -h, --help                      Give this help list
 --usage                     Give a short usage message
 ```
+
+## sdptool
+The sdptool is to control and interrogate SDP servers. This tool mainly has two uses: searching and browsing the Service Discovery Protocol (SDP) services advertised by remote devices. This is very useful for checking what Bluetooth services are implemented by remote devices. The second is for basic configuration of the SDP services offered by the local adapter. 
+
+* usafe
+```
+sdptool [options] {command} [command parameters ...]
+```
+
+* options and commands
+```
+Options:
+        -h              Display help
+        -i              Specify source interface
+Commands:
+        search          Search for a service
+        browse          Browse all available services
+        records         Request all records
+        add             Add local service
+        del             Delete local service
+        get             Get local service
+        setattr         Set/Add attribute to a SDP record
+        setseq          Set/Add attribute sequence to a SDP record
+```
+
+### Browsing and searching for SDP server
+`sdptool browse [addr]` retrieves a list of services provided by the Bluetooth device with address **addr**. Specially, the local SDP services are displayed in case the option, [addr] is **local**. 
+
+```
+# sdptool browse local
+Browsing FF:FF:FF:00:00:00 ...
+Service Name: SIM Access Server
+Service RecHandle: 0x10000
+Service Class ID List:
+  "SIM Access" (0x112d)
+  "Generic Telephony" (0x1204)
+Protocol Descriptor List:
+  "L2CAP" (0x0100)
+  "RFCOMM" (0x0003)
+    Channel: 8
+Profile Descriptor List:
+  "SIM Access" (0x112d)
+    Version: 0x0101
+
+Service Name: Headset Audio Gateway
+Service RecHandle: 0x10001
+Service Class ID List:
+  "Headset Audio Gateway" (0x1112)
+  "Generic Audio" (0x1203)
+Protocol Descriptor List:
+  "L2CAP" (0x0100)
+  "RFCOMM" (0x0003)
+    Channel: 12
+Profile Descriptor List:
+  "Headset" (0x1108)
+    Version: 0x0102
+
+Service Name: Hands-Free Audio Gateway
+Service RecHandle: 0x10002
+Service Class ID List:
+  "Handsfree Audio Gateway" (0x111f)
+  "Generic Audio" (0x1203)
+Protocol Descriptor List:
+  "L2CAP" (0x0100)
+  "RFCOMM" (0x0003)
+    Channel: 13
+Profile Descriptor List:
+  "Handsfree" (0x111e)
+    Version: 0x0105
+```
+
+The following shows how to browse SDP from the remote with Bluetooth Address, 70:F3:95:26:0D:B5 for example. 
+```
+# sdptool browse 70:F3:95:26:0D:B5                                                                                                     
+Browsing 70:F3:95:26:0D:B5 ...
+Service Name: SIM Access Server
+Service RecHandle: 0x10000
+Service Class ID List:
+  "SIM Access" (0x112d)
+  "Generic Telephony" (0x1204)
+Protocol Descriptor List:
+  "L2CAP" (0x0100)
+  "RFCOMM" (0x0003)
+    Channel: 8
+Profile Descriptor List:
+  "SIM Access" (0x112d)
+    Version: 0x0101
+
+Service Name: Headset Audio Gateway
+Service RecHandle: 0x10001
+Service Class ID List:
+  "Headset Audio Gateway" (0x1112)
+  "Generic Audio" (0x1203)
+Protocol Descriptor List:
+  "L2CAP" (0x0100)
+  "RFCOMM" (0x0003)
+    Channel: 12
+Profile Descriptor List:
+  "Headset" (0x1108)
+    Version: 0x0102
+
+Service Name: Hands-Free Audio Gateway
+Service RecHandle: 0x10002
+Service Class ID List:
+  "Handsfree Audio Gateway" (0x111f)
+  "Generic Audio" (0x1203)
+Protocol Descriptor List:
+  "L2CAP" (0x0100)
+  "RFCOMM" (0x0003)
+    Channel: 13
+Profile Descriptor List:
+  "Handsfree" (0x111e)
+    Version: 0x0105
+```
+
+`sdptool search` can be used to search nearby devices for a specific service. The service to search for can be specified either as a UUID or as a string. The following shows how to search Serial Port(SP) with the string and UUID.
+
+```
+sdptool search SP
+```
+
+```
+sdptool search 0x1101
+```
+
+### configuring predefined services
+`sdptool add <name>` can be used to advertise a set of predefined services, which are standardized Bluetooth profiles.. It can not be used to add an arbitrary service which BlueZ doesn't define. 
+
+`sdptool del <handle>` deletes service record with the handle. For example, the service record with the handle, 0x100000 can be deleted from the SDP server and not advertised anymore. 
+
+```
+sdptool del 0x10000
+```

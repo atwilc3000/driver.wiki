@@ -129,6 +129,15 @@ For example, the following disables both inqury and page scan for the Bluetooth 
 # hciconfig hci0 noscan
 ```
 
+For more information use the help or manpages with the following commands.
+```
+# hciconfig -h
+```
+
+```
+# man hciconfig
+```
+
 ## hcitool
 hcitool  is  used to configure Bluetooth connections and send some special command to Bluetooth devices. If no command is given, or if the option -h is used, hcitool prints some usage information and exits.
 

@@ -316,7 +316,7 @@ Profile Descriptor List:
 
 The following shows how to browse SDP from the remote with Bluetooth Address, 70:F3:95:26:0D:B5 for example. 
 ```
-# sdptool browse 70:F3:95:26:0D:B5                                                                                                     
+# sdptool browse 70:F3:95:26:0D:B5
 Browsing 70:F3:95:26:0D:B5 ...
 Service Name: SIM Access Server
 Service RecHandle: 0x10000

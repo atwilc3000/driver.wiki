@@ -139,7 +139,7 @@ For more information use the help or manpages with the following commands.
 ```
 
 ## hcitool
-hcitool  is  used to configure Bluetooth connections and send some special command to Bluetooth devices. If no command is given, or if the option -h is used, hcitool prints some usage information and exits.
+hcitool  is  used to configure Bluetooth connections and send some special command to Bluetooth devices. If no command is given, or if the option -h is used, hcitool prints some usage information and exits. This tool has two main uses. The first is to search for and detect nearby Bluetooth devices and the second is to test and show information about low-level Bluetooth connections. 
 
 * usage
 ```
@@ -178,6 +178,20 @@ key 	Change connection link key
 clkoff	Read clock offset
 clock	Read local or remote clock
 ```
+
+### Detect nearby Bluetooth devices
+To scan nearby Bluetooth devices, issue the following command. It will search for Bluetooth devices and display their addresses and user-friendly names. 
+```
+# hcitool scan
+```
+
+### Connection
+The following shows how to connect to the remote device with the Bluetooth Address, 00:11:22:33:44:55 for instance. 
+```
+# hcitool cc 00:11:22:33:44:55
+```
+`hcitool con` can the be used to show information about connecting to the device.
+
 
 ## l2ping 
 l2ping sends a L2CAP echo request to the Bluetooth MAC address bd_addr given in doted hex notation.

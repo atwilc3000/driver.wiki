@@ -99,6 +99,36 @@ version            	Display version information
 revision           	Display revision information
 ```
 
+### Displaying the local adapter's status
+Issue the following command without parameters or commands. Each Bluetooth adapter that BlueZ recognizes is displayed with his several information for example, Bluetooth Address, whether Bluetooth is enabled or disabled and whether discoverable or connectable. 
+```
+# hciconfig
+```
+
+### Enable/Disable the adapter
+The up and down commands to this tool can be used to enable and disable the Bluetooth adapter. 
+```
+# hciconfig hci0 up
+```
+
+```
+# hciconfig hci0 down
+```
+
+### Configure Inquiry and Page scan
+The inquiry and page scan settings for the Bluetooth adapter determine whether the adapter is detectable and whether connectable, which means it will accept incoming connection requests, respectively. 
+
+The following summarizes which commands to use when configuring there two options.
+* Inquiry scan: on, Page scan:on --> command: piscan, detectable and connectable
+* Inquiry scan: off, Page scan:on --> command: pscan, only connectable
+* Inquiry scan: on, Page scan: off --> command: iscan, only detectable
+* Inquiry scan: off, Page scan: off --> command: noscan, neither detectable nor connectable
+
+For example, the following disables both inqury and page scan for the Bluetooth adapter. 
+```
+# hciconfig hci0 noscan
+```
+
 ## hcitool
 hcitool  is  used to configure Bluetooth connections and send some special command to Bluetooth devices. If no command is given, or if the option -h is used, hcitool prints some usage information and exits.
 

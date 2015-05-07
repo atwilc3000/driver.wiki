@@ -107,7 +107,7 @@ Make sure open J227, J805 and J901 on ATWILC3000 EVB before running the Bluetoot
 ## Flash
 The SAM-BA tool is required to download images into the SAM boards. Download and install [SAM-BA](http://www.atmel.com/tools/ATMELSAM-BAIN-SYSTEMPROGRAMMER.aspx) in Window or Linux machine.
 
-Download the prebuilt image for [SAMA5D4 Xplained](http://www.at91.com/linux4sam/bin/view/Linux4SAM/GettingStarted). Then, modify the **demo_linux_nandflash.tcl** file like the followings.
+Download the prebuilt image for [SAMA5D3 Xplained](http://www.at91.com/linux4sam/bin/view/Linux4SAM/GettingStarted). Then, modify the **demo_linux_nandflash.tcl** file like the followings.
 
 * Replace `set kernelFile          "zImage-sama5d3_xplained.bin"` by `set kernelFile          "zImage"`.
 * Replace `set rootfsFile          "atmel-xplained-demo-image-sama5d3_xplained.ubi"` by `set rootfsFile          "rootfs.ubi"`.

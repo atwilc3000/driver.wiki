@@ -333,6 +333,10 @@ key_mgmt=NONE
 wpa_state=COMPLETED
 address=00:80:c2:5e:a2:ff
 ```
+To obtain IP address, issue the following command.
+```
+# dhcpcd -iwlan0 &
+```
 
 #### Connect to secured network with WEP
 WEP (Wired Equivalent Privacy) is a security algorithm for IEEE 802.11 wireless networks. The standard 64-bit WEP key is entered as a string of 10 hexadecimal characters (0-9 and A-F), and also as 5 ASCII characters (0-9, a-z, A-Z). The 128-bit WEP protocol was introduced to tighten up security and the key is entered as a string of 26 digit key of hexadecimal characters , 13 ASCII characters. There are two methods of authentication for WEP: open system and shared key authentication. 
@@ -366,6 +370,11 @@ group_cipher=WEP-40
 key_mgmt=NONE
 wpa_state=COMPLETED
 address=00:80:c2:5e:a2:ff
+```
+
+To obtain IP address, issue the following command.
+```
+# dhcpcd -iwlan0 &
 ```
 
 #### Connect to secured network with WPA/WPA2
@@ -435,6 +444,11 @@ key_mgmt=WPA2-PSK
 wpa_state=COMPLETED
 address=00:80:c2:5e:a2:ff
 ````
+
+To obtain IP address, issue the following command.
+```
+# dhcpcd -iwlan0 &
+```
 
 ## AP mode
 This page introduces the hostapd which is an IEEE802.11 AP to provide information how to configure the Atmel 802.11 wireless devices to work in access point. The hostapd is a user space daemon for AP and authentication servers. Refer to the [hostapd homepage](http://w1.fi/hostapd/) for more information on supported security features, EAP methods, and wireless cards/drivers and so on.

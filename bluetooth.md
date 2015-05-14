@@ -379,3 +379,28 @@ sdptool search 0x1101
 ```
 sdptool del 0x10000
 ```
+
+## Baud rate and flow control
+The baud rate can be adjusted with the vendor specific command provided by Atmel wilc3000. In addition, enabling and disabling the flow control is done by issuing the vendor specific command as well. 
+
+This chapter introduces how to change the baud rate and also control flow control.
+
+Download the wilc3000 firmware by issuing the following command:
+```
+git clone https://github.com/atwilc3000/firmware.git
+```
+
+The default baud rate of **bt_firmware.bin** is **115200 without flow control** packaged in the release package. Users may want to change the baud rate. The following shows how to change the baud rate to **921600 with flow control** in Linux platform, for example, SAMA5D3 Xplained board.
+
+```
+# hciattach ttyS3 any 115200 noflow
+# hciconfig hci0 up
+# hcitool cmd 0x3F 0x0053 00 0E 10 00 01
+# stty -F /dev/ttyS3 921600 crtscts
+# stty -F /dev/ttyS3 –a
+```
+
+To make sure it works well, check the BD address with the following vendor specific command.
+```
+# hcitool cmd 0x04 0x0009
+```

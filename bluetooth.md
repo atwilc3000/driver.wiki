@@ -4,6 +4,7 @@ This tutorials provide Bluetooth information for Atmel bluetooth devices.
 
 ## Contents
 1. [Bluetooth Tools](/atwilc3000/driver/wiki/bluetooth#bluetooth-tools)
+2. [Baud rate and flow control](/atwilc3000/driver/wiki/bluetooth#baud-rate-and-flow-control)
 
 ## Bluetooth Tools
 ### hciattach 

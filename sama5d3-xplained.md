@@ -32,7 +32,7 @@ git checkout origin/buildroot-2013.11-at91 -b buildroot-2013.11-at91
 * Then, build by issuing the following: `make`
 
 ## Linux kernel
-The Linux kernel is downloaded while building the buildroot. For example, the Linux kernel source is located in the `/output/build/linux-${SHA}`. The following section describes how to port Atmel wireless drivers in the Linux Kernel.
+The Linux kernel is downloaded while building the buildroot-at91. For example, the Linux kernel source is located in the `/output/build/linux-83a9eb4b2f16d9b388daa473a954fb2a563a7ccb`. The following section describes how to port Atmel wireless drivers in the Linux Kernel.
 
 ### Patch the kernel with Atmel 802.11 drivers
 * Kernel configuration: customize the kernel option by issuing the following command.
@@ -40,9 +40,13 @@ The Linux kernel is downloaded while building the buildroot. For example, the Li
 $ make ARCH=arm menuconfig
 ```
 In the menuconfig, include the following options.
+
 First, the Atmel ATWILC3000 driver depends on the CFG80211 and Bluetooth package in the Linux system. Check the CFG80211 and BT are included correctly.
+
 • For CFG80211, add “Networking support --> Wireless --> cfg80211 – wireless configuration API”. It should be selected as built-in module marked with [*].
+
 • For Bluetooth, add “Networking support --> Bluetooth subsystem support” with subordinates. Make sure the “Bluetooth subsystem support --> Bluetooth device drivers --> HCI UART driver” is selected with subordinates.
+
 • Select “Device driver --> Network device support --> Wireless LAN --> Atmel SmartConnect Wireless cards Driver” and set the ATWILC3000 driver as module or built-in. Make sure that the SDIO interface is selected for Wi-Fi. The ATWILC3000 device will be connected to the SAMA5D3 Xplained board via SDIO for Wi-Fi.
 
 * Add the following in the `/driver/net/wireless/Kconfig`.
@@ -59,8 +63,15 @@ source "drivers/net/wireless/atmel/Kconfig"
 obj-$(CONFIG_ATMEL_SMARTCONNECT) += atmel/
 ```
 
-* Create the **atmel** directory if not existing in the `/driver/net/wireless/`.
-* Download the latest wireless drivers from the [ATWILC3000 driver](https://github.com/atwilc3000/driver). (Refer to the [Release Note](https://github.com/atwilc3000/driver/releases) )
+* Download the latest wireless drivers from the [ATWILC3000 driver](https://github.com/atwilc3000/driver). (Refer to the [Release Note](https://github.com/atwilc3000/driver/releases) ). For example, the following command will create the atmel directory in the /drivers/net/wireless/.
+```
+$ git clone https://github.com/atwilc3000/driver.git /drivers/net/wireless/atmel
+```
+
+* Download the firmware in the Buildroot-at91/output/taget/lib/firmware with the following command.
+```
+$ git clone https://github.com/atwilc3000/firmware.git output/target/lib/firmware
+```
 
 ### Build 
 * Remove the followings before making new kernel image.

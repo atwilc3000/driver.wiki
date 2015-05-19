@@ -66,7 +66,6 @@ obj-$(CONFIG_ATMEL_SMARTCONNECT) += atmel/
 * Remove the followings before making new kernel image.
 
 ```
-buildroot/output/build/linux-${SHA}/.stamp_configured
 buildroot/output/build/linux-${SHA}/.stamp_built
 buildroot/output/build/linux-${SHA}/.stamp_images_installed
 buildroot/output/build/linux-${SHA}/.stamp_target_installed

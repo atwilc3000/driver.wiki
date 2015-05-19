@@ -35,15 +35,15 @@ git checkout origin/buildroot-2013.11-at91 -b buildroot-2013.11-at91
 The Linux kernel is downloaded while building the buildroot. For example, the Linux kernel source is located in the `/output/build/linux-${SHA}`. The following section describes how to port Atmel wireless drivers in the Linux Kernel.
 
 ### Patch the kernel with Atmel 802.11 drivers
-* Add the followings in the `/arc/arm/configs/sama5d3_xplained_defconfig` in case of SDIO use.
-
+* Kernel configuration: customize the kernel option by issuing the following command.
 ```
-# here is sama5d3_xplained_defconfig
-
-CONFIG_ATMEL_SMARTCONNECT=y
-CONFIG_WILC3000=m
-CONFIG_WILC3000_SDIO=y
+$ make ARCH=arm menuconfig
 ```
+In the menuconfig, include the following options.
+First, the Atmel ATWILC3000 driver depends on the CFG80211 and Bluetooth package in the Linux system. Check the CFG80211 and BT are included correctly.
+• For CFG80211, add “Networking support --> Wireless --> cfg80211 – wireless configuration API”. It should be selected as built-in module marked with [*].
+• For Bluetooth, add “Networking support --> Bluetooth subsystem support” with subordinates. Make sure the “Bluetooth subsystem support --> Bluetooth device drivers --> HCI UART driver” is selected with subordinates.
+• Select “Device driver --> Network device support --> Wireless LAN --> Atmel SmartConnect Wireless cards Driver” and set the ATWILC3000 driver as module or built-in. Make sure that the SDIO interface is selected for Wi-Fi. The ATWILC3000 device will be connected to the SAMA5D3 Xplained board via SDIO for Wi-Fi.
 
 * Add the following in the `/driver/net/wireless/Kconfig`.
 

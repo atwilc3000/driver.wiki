@@ -557,7 +557,7 @@ max-lease-time 7200;
 
 option subnet-mask 255.255.255.0;
 option domain-name-servers 168.126.63.1, 164.124.101.2; # DNS Server IP
-option domain-name "sample_domain";                    # domain name
+option domain-name "sample.example";                    # domain name
 
 subnet 192.168.0.0 netmask 255.255.255.0 {
    range 192.168.0.100 192.168.0.110;                   # range ip
@@ -576,12 +576,22 @@ test -f /etc/dhcpd.conf || exit 0
 ```
 
 ### Run hostapd as user's configuration
+Make sure that the network is enabled with WILC3000 in the Linux platform before running AP mode.
+Otherwise, if not enabled, issue the following commands to enable the network.
+
 ```
-hostapd /etc/hostapd.conf -B
-ifconfig wlan0 192.168.0.1
-/etc/init.d/S80dhcp-server start
+$ insmod /lib/modules/3.10.0/kernel/drivers/net/wireless/Atmel/wilc3000/wilc3000.ko
+$ ifconfig wlan0 up
 ```
 
+Then issue the followings to run AP mode in Linux platform with WILC3000.
+```
+$ hostapd /etc/hostapd.conf -B
+$ ifconfig wlan0 192.168.0.1
+$ /etc/init.d/S80dhcp-server start
+```
+
+>> Assign the IP of wlan0 with 192.168.0.1 defined in the /etc/dhcpd.conf file. 
 
 ## P2P mode
 This section describes how to run P2P (WiFI Direct) in Linux. The WPA supplicant also supports the P2P mode for wireless drivers, and also p2p_supplicant.conf is needed as wpa_supplicant.conf does. The following is simple configuration file for simple demonstration:

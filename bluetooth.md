@@ -396,7 +396,7 @@ The default baud rate of **bt_firmware.bin** is **115200 without flow control** 
 ```
 # hciattach ttyS3 any 115200 noflow
 # hciconfig hci0 up
-# hcitool cmd 0x3F 0x0053 00 0E 10 00 01
+# hcitool cmd 0x3F 0x0053 00 10 0E 00 01
 # stty -F /dev/ttyS3 921600 crtscts
 # stty -F /dev/ttyS3 –a
 ```

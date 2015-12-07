@@ -391,17 +391,36 @@ Download the wilc3000 firmware by issuing the following command:
 git clone https://github.com/atwilc3000/firmware.git
 ```
 
-The default baud rate of **bt_firmware.bin** is **115200 without flow control** packaged in the release package. Users may want to change the baud rate. The following shows how to change the baud rate to **921600 with flow control** in Linux platform, for example, SAMA5D3 Xplained board.
+The default baud rate of **bt_firmware.bin** is **115200 without flow control** packaged in the release package. Users may want to change the baud rate and flow control. The following shows how to change them using vendor specific HCI command in Linux platform, for example, SAMA5D3 Xplained board.
+* Changing baud rate to 921600 without flow control
 
+The size of parameters are 5 bytes. The fist 4 bytes are baud rate and 1 byte is for flow control. The hexadecimal value of 921600 is 0xE1000 and we send LSB first, so 00 10 0E 00 are correct byte order. Set last 1 byte to 00 for no flow control.
 ```
 # hciattach ttyS3 any 115200 noflow
+# hciconfig hci0 up
+# hcitool cmd 0x3F 0x0053 00 10 0E 00 00
+# stty -F /dev/ttyS3 921600
+# stty -F /dev/ttyS3 –a
+```
+* Changing baud rate to 921600 with flow control
+
+Same as above except that set flow control to 1.
+```
+# hciattach ttyS3 any 115200 flow
 # hciconfig hci0 up
 # hcitool cmd 0x3F 0x0053 00 10 0E 00 01
 # stty -F /dev/ttyS3 921600 crtscts
 # stty -F /dev/ttyS3 –a
 ```
 
-To make sure it works well, check the BD address with the following vendor specific command.
+## Changing BD address
+If the BD address is not stored on the BT controller's side, the host can change BD address using vendor specific commands. For instance, 11:22:33:44:55:66 is the BD address you want, do the following commands.
 ```
-# hcitool cmd 0x04 0x0009
+# hciattach ttyS3 any 115200 noflow
+# hciconfig hci0 up
+# hcitool cmd 0x3F 0x0054 66 55 44 33 22 11
+# hcitool cmd 0x03 0x0003
+# hciconfig hci0 down
+# hciconfig hci0 up
+# hciconfig -a
 ```

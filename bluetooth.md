@@ -406,7 +406,7 @@ The size of parameters are 5 bytes. The fist 4 bytes are baud rate and 1 byte is
 
 Same as above except that set flow control to 1.
 ```
-# hciattach ttyS3 any 115200 flow
+# hciattach ttyS3 any 115200 noflow
 # hciconfig hci0 up
 # hcitool cmd 0x3F 0x0053 00 10 0E 00 01
 # stty -F /dev/ttyS3 921600 crtscts
